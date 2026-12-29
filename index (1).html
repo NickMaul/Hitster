@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jahrgang – Musikquiz</title>
+<style>
+:root{color-scheme:dark;--t:#f4f4f6;--m:#9a9aa5;--l:#2c2c34;--c:#ff3d81}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--t);font:17px/1.4 "Avenir Next",system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:1000px;margin:auto}
+h1{font-size:2.6rem;margin:.2em 0}
+h2{font-size:1.5rem;margin:.6em 0;color:var(--c)}
+p{color:var(--m)}
+button,select,textarea,input{font:inherit;color:var(--t);background:#000;border:2px solid var(--l);border-radius:12px;padding:10px 16px}
+button{cursor:pointer}
+button.go{background:var(--c);border-color:var(--c);color:#000;font-weight:700}
+button.on{border-color:var(--c)}
+button:disabled{opacity:.35}
+textarea,input[type=text]{width:100%;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.line{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:16px 0}
+.card{border-top:6px solid var(--c);background:#141418;border-radius:10px;padding:8px 10px;width:112px;font-size:.75rem;color:var(--m);overflow-wrap:anywhere}
+.card b{display:block;font-size:1.8rem;color:var(--t)}
+.slot{min-width:46px;padding:0;font-size:1.5rem;border-style:dashed}
+.slot.on{background:var(--c);color:#000;border-style:solid}
+.score{border-bottom:4px solid;padding:2px 4px;opacity:.5}
+.score.on{opacity:1;font-weight:700}
+.reveal{display:flex;gap:16px;align-items:center;margin:16px 0}
+.reveal img{width:130px;border-radius:12px}
+.reveal b{font-size:3rem;display:block;line-height:1}
+.bars{height:6px;border-radius:3px;background:linear-gradient(90deg,#ff3d81,#ffd23f,#2ee6a6,#3da5ff,#a66bff)}
+</style></head><body><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Speichern nicht möglich.')}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const NAMES=['Bassfüchse','Vinylhelden','Refrain-Rebellen','Disco-Dachse','Kassettenkinder','Synthie-Pandas','Groove-Gänse','Echo-Eulen','Taktlos deluxe','Ohrwurm-Orden','Luftgitarren','Mixtape-Mafia'];
+const COLORS=['#ff3d81','#ffd23f','#2ee6a6','#3da5ff','#a66bff','#ff8a3d'];
+const demo="Queen - Bohemian Rhapsody\nABBA - Dancing Queen\nMichael Jackson - Billie Jean\nNena - 99 Luftballons\na-ha - Take On Me\nNirvana - Smells Like Teen Spirit\nBritney Spears - ...Baby One More Time\nOutkast - Hey Ya!\nAmy Winehouse - Rehab\nAdele - Rolling in the Deep\nThe Weeknd - Blinding Lights\nThe Beatles - Hey Jude\nPeter Fox - Haus am See\nDaft Punk - Get Lucky";
+let lists=load('jg_lists',{}), fixes=load('jg_fix',{}), G=null;
+const audio=new Audio();
+audio.onplay=audio.onpause=()=>{const b=$('#play');if(b)b.textContent=audio.paused?'▶ Song abspielen':'❚❚ Pause'};
+
+// Apple-Music-Textexport (Tabulatoren) oder Zeilen "Interpret - Titel - Jahr"
+function parse(text){
+  const rows=text.split(/\r\n|\r|\n/).filter(r=>r.trim());
+  if(!rows.length)return[];
+  if(rows[0].includes('\t')){
+    const h=rows[0].split('\t').map(x=>x.trim().toLowerCase());
+    const col=(...n)=>h.findIndex(x=>n.includes(x));
+    const t=col('name','titel'),a=col('artist','interpret','künstler:in'),y=col('year','jahr');
+    if(t>=0&&a>=0)return rows.slice(1).map(r=>r.split('\t')).map(c=>({a:c[a],t:c[t],y:+c[y]||0})).filter(s=>s.a&&s.t);
+  }
+  const csv=r=>{const out=[''];let q=false;for(let i=0;i<r.length;i++){const c=r[i];
+    if(c=='"'){if(q&&r[i+1]=='"'){out[out.length-1]+='"';i++}else q=!q}
+    else if(c==','&&!q)out.push('');else out[out.length-1]+=c}return out.map(x=>x.trim())};
+  const head=csv(rows[0].replace(/^\uFEFF/,'')).map(x=>x.toLowerCase());
+  const ct=head.findIndex(x=>['track name','title','name'].includes(x)),ca=head.findIndex(x=>['artist name','artist'].includes(x));
+  if(ct>=0&&ca>=0)return rows.slice(1).map(csv).map(c=>({a:c[ca],t:c[ct],y:0})).filter(s=>s.a&&s.t);
+  return rows.map(r=>{const p=r.split(/\s+[-–]\s+/);let y=0;if(p.length>2&&/^(19|20)\d\d$/.test(p.at(-1).trim()))y=+p.pop();return{a:p.shift(),t:p.join(' - '),y}}).filter(s=>s.a&&s.t);
+}
+
+function home(msg=''){
+  audio.pause();document.body.style.setProperty('--c',COLORS[0]);
+  const names=Object.keys(lists);
+  app.innerHTML=`<h1>Jahrgang</h1><div class="bars"></div><p>Hören, einordnen, punkten.</p>${msg?`<p role="alert" style="color:#ffd23f">${esc(msg)}</p>`:''}
+  <h2>Playlist wählen</h2><div class="row">${names.map((n,i)=>`<button data-i="${i}" class="pick">${esc(n)} (${lists[n].length})</button><button data-i="${i}" class="del" aria-label="Löschen">✕</button>`).join('')}<button id="demo">Demo-Playlist</button></div>
+  <h2>Playlist hinzufügen</h2><input type="text" id="name" placeholder="Name der Playlist">
+  <textarea id="txt" rows="5" placeholder="Pro Zeile: Interpret - Titel - Jahr (Jahr optional)"></textarea>
+  <div class="row"><input type="file" id="file" accept=".txt,.csv,text/plain,text/csv"><button class="go" id="add">Playlist speichern</button></div><p>Version 3</p>`;
+  app.querySelectorAll('.pick').forEach(b=>b.onclick=()=>setup(lists[names[b.dataset.i]]));
+  app.querySelectorAll('.del').forEach(b=>b.onclick=()=>{delete lists[names[b.dataset.i]];save('jg_lists',lists);home()});
+  $('#demo').onclick=()=>setup(parse(demo));
+  $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
+    const enc=u[0]==255&&u[1]==254?'utf-16le':u[0]==254&&u[1]==255?'utf-16be':'utf-8';
+    $('#txt').value=new TextDecoder(enc).decode(buf);if(!$('#name').value)$('#name').value=f.name.replace(/\.(txt|csv)$/i,'')};
+  $('#add').onclick=()=>{const s=parse($('#txt').value),n=$('#name').value.trim();
+    if(!n||!s.length)return alert('Bitte Namen und mindestens einen Song eintragen.');
+    lists[n]=s;save('jg_lists',lists);home(s.length+' Songs gespeichert.')};
+}
+
+function setup(songs){
+  let n=2,goal=10;
+  const draw=()=>{
+    app.innerHTML=`<h1>Neue Runde</h1><h2>Wie viele Teams?</h2><div class="row">${[1,2,3,4,5,6].map(i=>`<button class="n ${i==n?'on':''}">${i}</button>`).join('')}</div>
+    <h2>Punkte zum Sieg</h2><div class="row">${[5,10,15].map(i=>`<button class="g ${i==goal?'on':''}">${i}</button>`).join('')}</div>
+    <div class="row"><button id="back">Zurück</button><button class="go" id="start">Spiel starten</button></div>`;
+    app.querySelectorAll('.n').forEach(b=>b.onclick=()=>{n=+b.textContent;draw()});
+    app.querySelectorAll('.g').forEach(b=>b.onclick=()=>{goal=+b.textContent;draw()});
+    $('#back').onclick=()=>home();
+    $('#start').onclick=()=>start(songs,n,goal);
+  };draw();
+}
+
+// iTunes-Suche (ohne Developer-Konto): 30-Sekunden-Vorschau, Cover, Jahr
+function jsonp(url){return new Promise((ok,no)=>{const s=document.createElement('script'),cb='cb'+Math.random().toString(36).slice(2);
+  const end=()=>{clearTimeout(timer);s.remove();window[cb]=()=>{}};
+  const timer=setTimeout(()=>{end();no()},8000);
+  window[cb]=d=>{end();ok(d)};s.onerror=()=>{end();no()};s.src=url+'&callback='+cb;document.body.append(s)})}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)|\[.*?\]| - .*| feat\..*/g,'').replace(/[^a-z0-9]/g,'');
+async function itunes(s){
+  const d=await jsonp('https://itunes.apple.com/search?country=de&media=music&entity=song&limit=25&term='+encodeURIComponent(s.a+' '+s.t));
+  const artist=norm(s.a.split(/,|&| feat/i)[0]);
+  const hits=d.results.filter(r=>r.previewUrl&&norm(r.artistName).includes(artist)&&norm(r.trackName).startsWith(norm(s.t))&&!/karaoke|tribute/i.test(r.collectionName));
+  if(!hits.length)return null;
+  const years=hits.map(r=>+String(r.releaseDate).slice(0,4)).filter(Boolean);if(s.y)years.push(s.y);
+  const key=norm(s.a)+'|'+norm(s.t);
+  return{a:s.a,t:s.t,key,y:fixes[key]||Math.min(...years),url:hits[0].previewUrl,img:hits[0].artworkUrl100};
+}
+// Ersatzquelle, falls die iTunes-Suche nicht antwortet (z. B. am iPhone)
+async function deezer(s){
+  const base='https://api.deezer.com/';
+  const d=await jsonp(base+'search?output=jsonp&limit=25&q='+encodeURIComponent(s.a+' '+s.t));
+  if(!d.data)throw new Error('Deezer');
+  const artist=norm(s.a.split(/,|&| feat/i)[0]);
+  const hits=d.data.filter(r=>r.preview&&norm(r.artist.name).includes(artist)&&norm(r.title).startsWith(norm(s.t))&&!/karaoke|tribute/i.test(r.album.title));
+  if(!hits.length)return null;
+  const info=await Promise.all(hits.slice(0,3).map(h=>jsonp(base+'track/'+h.id+'?output=jsonp').catch(()=>({}))));
+  const years=info.map(r=>+String(r.release_date).slice(0,4)).filter(Boolean);if(s.y)years.push(s.y);
+  if(!years.length)return null;
+  const key=norm(s.a)+'|'+norm(s.t);
+  return{a:s.a,t:s.t,key,y:fixes[key]||Math.min(...years),url:hits[0].preview,img:hits[0].album.cover_medium};
+}
+let useDeezer=false;
+async function lookup(s){
+  if(!useDeezer){
+    try{return await itunes(s)}catch(e){useDeezer=true}
+  }
+  return deezer(s);
+}
+async function next(){
+  while(G.deck.length){
+    const s=G.deck.pop();
+    try{const r=await lookup(s);if(r)return r}
+    catch(e){G.deck.push(s);throw e}
+  }
+  return null;
+}
+
+async function start(songs,n,goal){
+  const names=shuffle([...NAMES]);
+  G={deck:shuffle([...songs]),goal,turn:0,teams:names.slice(0,n).map((name,i)=>({name,color:COLORS[i],score:0,cards:[]}))};
+  app.innerHTML='<p>Startkarten werden gezogen …</p>';
+  try{
+    for(const t of G.teams){const c=await next();if(!c)return home('Zu wenige Songs gefunden.');t.cards=[c]}
+  }catch(e){return home('Keine Verbindung zur Musiksuche. Bitte erneut versuchen.')}
+  round();
+}
+
+async function round(){
+  audio.pause();app.innerHTML='<p>Nächster Song wird gesucht …</p>';
+  try{G.song=await next()}
+  catch(e){app.innerHTML='<p>Die Musiksuche antwortet nicht. Kurz warten.</p><button class="go" id="r">Erneut versuchen</button>';$('#r').onclick=round;return}
+  if(!G.song)return end();
+  audio.src=G.song.url;G.slot=null;G.done=false;game();
+}
+
+const fits=()=>{const c=G.teams[G.turn].cards,i=G.slot,y=G.song.y;return(i==0||c[i-1].y<=y)&&(i==c.length||y<=c[i].y)};
+
+function game(){
+  const t=G.teams[G.turn],s=G.song,ok=G.done&&fits();
+  document.body.style.setProperty('--c',t.color);
+  const slot=i=>G.done?'':`<button class="slot ${G.slot===i?'on':''}" data-i="${i}" aria-label="Position ${i+1}">+</button>`;
+  app.innerHTML=`<div class="row">${G.teams.map((x,i)=>`<span class="score ${i==G.turn?'on':''}" style="border-color:${x.color}">${x.name}: ${x.score}</span>`).join('')}</div>
+  <h2>${t.name} ist dran</h2>
+  <div class="row"><button class="go" id="play">${audio.paused?'▶ Song abspielen':'❚❚ Pause'}</button>${G.done?'':'<button id="skip">Anderer Song</button>'}</div>
+  <div class="line">${slot(0)}${t.cards.map((c,i)=>`<div class="card"><b>${c.y}</b>${esc(c.t)}<br>${esc(c.a)}</div>${slot(i+1)}`).join('')}</div>
+  ${G.done?`<div class="reveal"><img src="${esc(s.img)}" alt=""><div><b>${s.y}</b>${esc(s.t)}<br>${esc(s.a)}<h2>${ok?'Richtig, +1 Punkt':'Leider falsch'}</h2></div></div>
+  <div class="row">Jahr stimmt nicht? <button id="minus">−1</button><button id="plus">+1</button><button class="go" id="next">Nächstes Lied</button></div>`
+  :`<div class="row"><button class="go" id="lock" ${G.slot===null?'disabled':''}>Einloggen</button></div>`}
+  <div class="row"><button id="quit">Spiel beenden</button></div>`;
+  app.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{G.slot=+b.dataset.i;game()});
+  $('#play').onclick=()=>audio.paused?audio.play().catch(()=>alert('Wiedergabe fehlgeschlagen.')):audio.pause();
+  $('#quit').onclick=()=>{if(confirm('Spiel wirklich beenden?'))home()};
+  if(!G.done){$('#skip').onclick=round;$('#lock').onclick=()=>{G.done=true;game()};return}
+  const fix=d=>{s.y+=d;fixes[s.key]=s.y;save('jg_fix',fixes);game()};
+  $('#minus').onclick=()=>fix(-1);$('#plus').onclick=()=>fix(1);
+  $('#next').onclick=()=>{
+    if(fits()){t.cards.splice(G.slot,0,s);t.score++}
+    if(t.score>=G.goal)return end();
+    G.turn=(G.turn+1)%G.teams.length;round();
+  };
+}
+
+function end(){
+  audio.pause();
+  const r=[...G.teams].sort((a,b)=>b.score-a.score),w=r.filter(x=>x.score==r[0].score);
+  document.body.style.setProperty('--c',r[0].color);
+  app.innerHTML=`<h1>${w.map(x=>x.name).join(' und ')}</h1><h2>${w.length>1?'teilen sich den Sieg':'gewinnt'}</h2>${r.map(x=>`<p style="color:${x.color}">${x.name}: ${x.score}</p>`).join('')}<button class="go" id="h">Neue Runde</button>`;
+  $('#h').onclick=()=>home();
+}
+home();
+</script></body></html>
