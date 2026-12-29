@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jahrgang – Musikquiz</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style> :root{color-scheme:dark;--bg:#090a0f;--panel:#11131c;--panel2:#171a25;--line:#252936;--muted:#858b9d;--text:#f4f5fb;--purple:#9b7cff;--cyan:#4bd9d0;--pink:#ff6ba8;--green:#62e6a5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}.ambient{position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(130px);opacity:.11;pointer-events:none;z-index:-1}.ambient-one{background:#744cff;top:-260px;left:-180px}.ambient-two{background:#00bda8;right:-300px;top:40%}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,6vw,92px);border-bottom:1px solid #ffffff0d}.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font:700 17px "Space Grotesk";letter-spacing:2px}.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(135deg,#a17cff,#55d9d0);color:#090a0f;font-size:19px}.brand-dot{color:var(--cyan)}.top-actions{display:flex;align-items:center;gap:18px}.status-pill{font-size:11px;color:var(--muted);letter-spacing:.5px;display:flex;align-items:center;gap:8px}.status-pill i,.live-dot{width:7px;height:7px;background:#73798b;border-radius:50%;display:inline-block}.status-pill.connected i,.live-dot{background:var(--green);box-shadow:0 0 12px #62e6a577}.icon-button{border:1px solid var(--line);background:var(--panel);color:#c6c9d5;border-radius:10px;width:36px;height:36px;font-size:20px;cursor:pointer}.shell{max-width:1220px;margin:0 auto;padding:58px 28px 30px}.view{display:none}.view.active{display:block}.hero{text-align:center;margin:10px 0 46px}.eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;color:#a99bff;font-size:10px;font-weight:800;letter-spacing:2.6px}.eyebrow-line{height:1px;width:24px;background:var(--purple)}h1,h2,p{margin-top:0}.hero h1,.game-heading h1{font:700 clamp(42px,6vw,68px)/1.02 "Space Grotesk";letter-spacing:-3px;margin:20px 0 16px}.gradient-text{background:linear-gradient(100deg,#a98aff 10%,#55d8d0 55%,#ff7eae 95%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{color:var(--muted);font-size:15px}.setup-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.panel{background:linear-gradient(145deg,#141722f2,#10121af2);border:1px solid var(--line);border-radius:19px;padding:27px;box-shadow:0 18px 55px #0002}.step-heading{display:flex;gap:14px;align-items:flex-start;margin-bottom:26px}.step-number{width:31px;height:31px;border:1px solid #7864b8;border-radius:9px;color:#b9a7ff;display:grid;place-items:center;font:700 12px "Space Grotesk";flex-shrink:0}.step-heading h2{font:600 20px "Space Grotesk";margin:1px 0 5px}.step-heading p{font-size:12px;color:var(--muted);margin:0}.connect-card{display:flex;align-items:center;gap:13px;padding:15px;background:#1a1d29;border:1px solid #2b3040;border-radius:13px}.apple-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:#252a38;font-size:23px}.connect-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.connect-copy strong{font-size:13px}.connect-copy span{font-size:11px;color:var(--muted)}.button{border:0;border-radius:11px;padding:12px 16px;font:700 12px "DM Sans";cursor:pointer;transition:.18s transform,.18s opacity,.18s filter}.button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}.button:disabled{opacity:.35;cursor:not-allowed}.button-light{background:#f1f1f6;color:#11121a}.button-light span,.button-primary span{margin-left:8px}.button-primary{background:linear-gradient(100deg,#a18aff,#5adbd0);color:#10121a;box-shadow:0 7px 24px #8e7aff24}.button-ghost{background:#202431;border:1px solid #303646;color:#e3e5ee}.full-width{width:100%;justify-content:center}.field-label{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#858b9e}.playlist-area{margin-top:25px}.playlist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px;max-height:230px;overflow:auto;padding-right:3px}.playlist-option{display:flex;gap:10px;align-items:center;padding:9px;background:#191c27;border:1px solid #2a2e3b;border-radius:11px;cursor:pointer;text-align:left;color:var(--text);min-width:0}.playlist-option.selected{border-color:#9c85ff;background:#242039;box-shadow:0 0 0 1px #9c85ff33}.playlist-art{width:42px;height:42px;border-radius:7px;object-fit:cover;background:linear-gradient(135deg,#51418a,#276b70);flex-shrink:0}.playlist-art-placeholder{display:grid;place-items:center;font-size:19px}.playlist-meta{min-width:0;display:flex;flex-direction:column;gap:4px}.playlist-meta strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.playlist-meta span{font-size:10px;color:var(--muted)}.demo-area{margin-top:25px}.demo-divider{display:flex;align-items:center;gap:12px;color:#656b7d;font-size:8px;font-weight:800;letter-spacing:1.5px;margin-bottom:12px}.demo-divider:before,.demo-divider:after{content:"";height:1px;background:#2a2e3b;flex:1}.demo-area>.button{width:100%}.micro-copy{font-size:10px;line-height:1.5;color:#777e90;margin:11px 0 0}.team-count-control{display:flex;align-items:center;justify-content:center;gap:34px;padding:8px 0 24px}.count-button{width:39px;height:39px;border-radius:12px;border:1px solid #35394a;background:#1d202c;color:white;font-size:22px;cursor:pointer}.count-display{text-align:center;display:flex;flex-direction:column;gap:2px}.count-display strong{font:700 40px "Space Grotesk"}.count-display span{font-size:8px;letter-spacing:2px;color:var(--muted)}.team-preview{display:grid;gap:8px;margin:12px 0 12px}.team-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1a1d28;border-radius:10px;border:1px solid #292e3c}.team-swatch{width:9px;height:25px;border-radius:5px}.team-chip strong{font-size:11px;flex:1}.team-chip span:last-child{font-size:9px;color:var(--muted)}.team-panel>.button{margin-top:18px}.setup-hint{text-align:center;color:#777e90;font-size:10px;margin:11px 0 0}.footer-note{text-align:center;margin-top:35px;font-size:8px;letter-spacing:2px;color:#626879}.footer-note span{color:var(--cyan);padding:0 7px}.hidden{display:none!important}
+.game-topline{display:flex;align-items:center;justify-content:space-between}.text-button{background:none;border:0;color:#9da3b4;font:600 11px "DM Sans";cursor:pointer;padding:8px 0}.text-button:hover{color:white}.round-label{font-size:10px;letter-spacing:1.5px;color:#a3a8b7;display:flex;align-items:center;gap:9px}.round-label strong{color:white}.game-heading{text-align:center;margin:26px 0 30px}.game-heading h1{font-size:48px;margin:13px 0 8px}.game-heading p{font-size:12px;color:var(--muted);margin:0}.game-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch}.play-panel{min-height:590px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}.now-playing-top{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:10px;font-size:9px;letter-spacing:1.5px;color:#9298aa}.playing-bars{display:flex;align-items:center;gap:2px;height:14px}.playing-bars i{display:block;width:2px;height:6px;border-radius:2px;background:var(--cyan)}.playing-bars i:nth-child(2){height:12px}.playing-bars i:nth-child(3){height:8px}.playing-bars i:nth-child(4){height:11px}.record-wrap{height:220px;width:220px;position:relative;display:grid;place-items:center;margin:32px 0 18px}.record{height:205px;width:205px;border-radius:50%;background:repeating-radial-gradient(circle at center,#171923 0px,#171923 2px,#292d3a 3px,#151720 4px,#171923 6px);box-shadow:0 18px 50px #0009;display:grid;place-items:center;position:relative;animation:spin 8s linear infinite paused}.record.playing{animation-play-state:running}.record-center{width:67px;height:67px;border-radius:50%;background:linear-gradient(135deg,#b28cff,#55d9d0);display:grid;place-items:center;color:#11131a;font:700 28px "Space Grotesk";border:5px solid #242633;z-index:2}.record-glow{position:absolute;width:220px;height:220px;border-radius:50%;background:#8c76ff22;filter:blur(45px);z-index:-1}@keyframes spin{to{transform:rotate(360deg)}}.track-kicker{font-size:9px;color:#8f95a8;letter-spacing:2px;font-weight:800}.track-info h2{font:600 23px "Space Grotesk";margin:9px 0 5px}.track-info p{color:#858b9d;font-size:12px;margin:0}.player-controls{display:flex;gap:9px;margin-top:25px}.play-button{min-width:170px}.play-symbol{margin-right:8px}.reveal-row{margin-top:16px}.reveal-button{color:#aaa0e7}.reveal-button span{font-size:16px;margin-left:6px}.reveal-card{margin-top:15px;padding:13px 20px;background:#202333;border:1px solid #39364e;border-radius:12px;display:flex;flex-direction:column;gap:5px;min-width:220px}.reveal-card strong{font:600 15px "Space Grotesk"}.reveal-card>span:nth-of-type(2){font-size:11px;color:#a3a9ba}.year-chip{align-self:center;background:#a18aff22;color:#c0afff;border-radius:20px;padding:4px 10px;font-size:10px;margin-top:4px}.score-panel{display:flex;flex-direction:column}.score-header{display:flex;justify-content:space-between;align-items:center}.score-header h2{font:600 19px "Space Grotesk";margin:5px 0 0}.score-icon{color:#b69dff;font-size:25px}.score-list{display:grid;gap:9px;margin:23px 0}.score-row{display:flex;align-items:center;gap:10px;padding:12px;background:#1b1e2a;border:1px solid #2c3040;border-radius:11px}.score-row.active{border-color:#8f7af0;background:#25223a}.score-dot{width:9px;height:27px;border-radius:5px}.score-name{font-size:11px;font-weight:700;flex:1}.score-points{font:700 19px "Space Grotesk"}.score-pts-label{font-size:8px;color:#858b9d;margin-left:-5px}.turn-card{margin-top:auto;background:#1b1e2a;border:1px solid #303546;border-radius:13px;padding:15px}.active-team{display:flex;align-items:center;gap:9px;font:600 16px "Space Grotesk";margin:10px 0 14px}.active-team .team-swatch{height:20px;width:7px}.turn-controls .button{padding:10px}.judge-area{margin-top:20px}.judge-area p{font-size:10px;color:#81889a;margin:8px 0 12px}.judge-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.judge-button{padding:11px 8px;border-radius:10px;background:#1d2630;border:1px solid #2b4d43;color:#80e7b5;font:700 10px "DM Sans";cursor:pointer}.judge-button b{display:block;font:700 16px "Space Grotesk";margin-top:4px}.judge-button.wrong{background:#2b2029;border-color:#523341;color:#ff8baa}.judge-button:disabled{opacity:.3;cursor:not-allowed}.game-bottom{display:flex;justify-content:space-between;margin-top:16px;color:#777e90;font-size:9px;letter-spacing:1px}.game-bottom b{color:var(--cyan);margin-left:5px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);padding:12px 18px;border:1px solid #42465a;border-radius:12px;background:#202331;color:#f5f5fb;font-size:12px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 35px #0008;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.setup-grid,.game-layout{grid-template-columns:1fr}.score-panel{min-height:430px}.play-panel{min-height:570px}.shell{padding-top:35px}}@media(max-width:520px){.topbar{height:65px;padding:0 17px}.shell{padding:28px 14px}.hero{margin:5px 0 28px}.hero h1{font-size:45px;letter-spacing:-2px}.panel{padding:19px;border-radius:15px}.connect-card{flex-wrap:wrap}.connect-copy{min-width:calc(100% - 60px)}.connect-card .button{width:100%}.playlist-grid{grid-template-columns:1fr}.game-heading h1{font-size:39px}.play-panel{padding:20px 14px;min-height:550px}.game-topline .text-button{font-size:10px}.record-wrap{margin-top:28px}.game-bottom{font-size:8px}}
+
+input,select,textarea{width:100%;margin:6px 0;padding:11px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;font:16px "DM Sans",sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.play-panel{min-height:0}.record-wrap{margin:14px 0}
+.line{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:24px 0 16px}
+.card{width:104px;padding:9px;background:#1b1e2a;border:1px solid #2c3040;border-top:5px solid var(--c);border-radius:11px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.card b{display:block;font:700 26px "Space Grotesk",sans-serif;color:var(--text)}
+.slot{min-width:44px;border:1px dashed #555b70;background:none;color:var(--text);border-radius:11px;font-size:22px}
+.slot.on{background:var(--c);color:#090a0f;border-style:solid}
+.reveal-card img{width:110px;align-self:center;border-radius:9px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0;align-self:stretch}
+.pickcard{padding:16px 6px;background:#1b1e2a;border:2px solid #2c3040;border-radius:13px;color:var(--text);font:600 12px "DM Sans",sans-serif;text-align:center;overflow-wrap:anywhere}
+.pickcard b{display:block;font:700 34px "Space Grotesk",sans-serif}
+button.pickcard{cursor:pointer;min-height:130px;border-color:var(--c)}
+.pickcard.chosen{border-color:var(--c);background:#25223a}
+@media(max-height:600px){.record-wrap,.game-heading,.topbar{display:none}.shell{padding-top:10px}}
+</style></head><body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar"><span class="brand"><span class="brand-mark">J</span>JAHRGANG<span class="brand-dot">.</span></span><button class="icon-button" id="reset" aria-label="Zurück zum Start">↺</button></header>
+<main id="app" class="shell"></main>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Speichern nicht möglich.')}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const NAMES=['Bassfüchse','Vinylhelden','Refrain-Rebellen','Disco-Dachse','Kassettenkinder','Synthie-Pandas','Groove-Gänse','Echo-Eulen','Taktlos deluxe','Ohrwurm-Orden','Luftgitarren','Mixtape-Mafia'];
+const COLORS=['#ff3d81','#ffd23f','#2ee6a6','#3da5ff','#a66bff','#ff8a3d'];
+const demo="Queen - Bohemian Rhapsody\nABBA - Dancing Queen\nMichael Jackson - Billie Jean\nNena - 99 Luftballons\na-ha - Take On Me\nNirvana - Smells Like Teen Spirit\nBritney Spears - ...Baby One More Time\nOutkast - Hey Ya!\nAmy Winehouse - Rehab\nAdele - Rolling in the Deep\nThe Weeknd - Blinding Lights\nThe Beatles - Hey Jude\nPeter Fox - Haus am See\nDaft Punk - Get Lucky";
+let lists=load('jg_lists',{}), fixes=load('jg_fix',{}), G=null;
+const audio=new Audio();
+audio.onplay=audio.onpause=()=>{$('#record')?.classList.toggle('playing',!audio.paused);const b=$('#play');if(b)b.textContent=audio.paused?'▶ Song abspielen':'❚❚ Pause'};
+
+// Apple-Music-Textexport (Tabulatoren) oder Zeilen "Interpret - Titel - Jahr"
+function parse(text){
+  const rows=text.split(/\r\n|\r|\n/).filter(r=>r.trim());
+  if(!rows.length)return[];
+  if(rows[0].includes('\t')){
+    const h=rows[0].split('\t').map(x=>x.trim().toLowerCase());
+    const col=(...n)=>h.findIndex(x=>n.includes(x));
+    const t=col('name','titel'),a=col('artist','interpret','künstler:in'),y=col('year','jahr');
+    if(t>=0&&a>=0)return rows.slice(1).map(r=>r.split('\t')).map(c=>({a:c[a],t:c[t],y:+c[y]||0})).filter(s=>s.a&&s.t);
+  }
+  const csv=r=>{const out=[''];let q=false;for(let i=0;i<r.length;i++){const c=r[i];
+    if(c=='"'){if(q&&r[i+1]=='"'){out[out.length-1]+='"';i++}else q=!q}
+    else if(c==','&&!q)out.push('');else out[out.length-1]+=c}return out.map(x=>x.trim())};
+  const head=csv(rows[0].replace(/^\uFEFF/,'')).map(x=>x.toLowerCase());
+  const ct=head.findIndex(x=>['track name','title','name'].includes(x)),ca=head.findIndex(x=>['artist name','artist'].includes(x));
+  if(ct>=0&&ca>=0)return rows.slice(1).map(csv).map(c=>({a:c[ca],t:c[ct],y:0})).filter(s=>s.a&&s.t);
+  return rows.map(r=>{const p=r.split(/\s+[-–]\s+/);let y=0;if(p.length>2&&/^(19|20)\d\d$/.test(p.at(-1).trim()))y=+p.pop();return{a:p.shift(),t:p.join(' - '),y}}).filter(s=>s.a&&s.t);
+}
+
+let sel='',count=3,goal=10,names=shuffle([...NAMES]);
+const step=(n,h,p)=>`<div class="step-heading"><span class="step-number">${n}</span><div><h2>${h}</h2><p>${p}</p></div></div>`;
+function home(msg=''){
+  audio.pause();
+  const keys=Object.keys(lists),songs=sel=='*'?parse(demo):lists[sel];
+  app.innerHTML=`<div class="hero"><div class="eyebrow"><span class="eyebrow-line"></span>DEINE MUSIK. EUER SPIEL.</div><h1>Die nächste Runde<br><span class="gradient-text">gehört euch.</span></h1><p class="hero-copy">Hören, einordnen, punkten.</p>${msg?`<p role="alert" style="color:#ffd23f">${esc(msg)}</p>`:''}</div>
+  <div class="setup-grid"><article class="panel">${step('01','Musikquelle','Wähle eine Playlist.')}
+  <div class="playlist-grid">${[...keys,'*'].map((k,i)=>`<button class="playlist-option ${sel===k?'selected':''}" data-i="${i}"><span class="playlist-art playlist-art-placeholder">♫</span><span class="playlist-meta"><strong>${k=='*'?'Demo-Playlist':esc(k)}</strong><span>${k=='*'?parse(demo).length:lists[k].length} Songs</span></span></button>`).join('')}</div>
+  ${lists[sel]?'<button class="text-button" id="del">Ausgewählte Playlist löschen</button>':''}
+  <div class="playlist-area"><div class="field-label">PLAYLIST HINZUFÜGEN</div><input id="name" placeholder="Name der Playlist"><textarea id="txt" rows="3" placeholder="Interpret - Titel - Jahr"></textarea><input type="file" id="file" accept=".txt,.csv,text/plain,text/csv"><button class="button button-ghost full-width" id="add">Playlist speichern</button></div></article>
+  <article class="panel team-panel">${step('02','Teams','Wie viele Teams treten an?')}
+  <div class="team-count-control"><button class="count-button" id="minus">−</button><div class="count-display"><strong>${count}</strong><span>TEAMS</span></div><button class="count-button" id="plus">+</button></div>
+  <div class="team-preview">${names.slice(0,count).map((n,i)=>`<div class="team-chip"><span class="team-swatch" style="background:${COLORS[i]}"></span><strong>${n}</strong></div>`).join('')}</div>
+  <div class="field-label">PUNKTE ZUM SIEG</div><select id="goal">${[5,10,15].map(g=>`<option ${g==goal?'selected':''}>${g}</option>`).join('')}</select>
+  <button class="button button-primary full-width" id="start" ${songs?'':'disabled'}>Spiel starten →</button></article></div><p class="footer-note">VERSION 5</p>`;
+  app.querySelectorAll('.playlist-option').forEach(b=>b.onclick=()=>{sel=[...keys,'*'][b.dataset.i];home()});
+  if($('#del'))$('#del').onclick=()=>{if(confirm('Playlist löschen?')){delete lists[sel];sel='';save('jg_lists',lists);home()}};
+  $('#minus').onclick=()=>{count=Math.max(1,count-1);home()};$('#plus').onclick=()=>{count=Math.min(6,count+1);home()};
+  $('#goal').onchange=e=>goal=+e.target.value;
+  $('#start').onclick=()=>start(songs,count,goal);
+  $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
+    const enc=u[0]==255&&u[1]==254?'utf-16le':u[0]==254&&u[1]==255?'utf-16be':'utf-8';
+    $('#txt').value=new TextDecoder(enc).decode(buf);if(!$('#name').value)$('#name').value=f.name.replace(/\.(txt|csv)$/i,'')};
+  $('#add').onclick=()=>{const l=parse($('#txt').value),n=$('#name').value.trim();
+    if(!n||n=='*'||!l.length)return alert('Bitte Namen und mindestens einen Song eintragen.');
+    lists[n]=l;sel=n;save('jg_lists',lists);home(l.length+' Songs gespeichert.')};
+}
+
+// iTunes-Suche (ohne Developer-Konto): 30-Sekunden-Vorschau, Cover, Jahr
+function jsonp(url){return new Promise((ok,no)=>{const s=document.createElement('script'),cb='cb'+Math.random().toString(36).slice(2);
+  const end=()=>{clearTimeout(timer);s.remove();window[cb]=()=>{}};
+  const timer=setTimeout(()=>{end();no()},8000);
+  window[cb]=d=>{end();ok(d)};s.onerror=()=>{end();no()};s.src=url+'&callback='+cb;document.body.append(s)})}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)|\[.*?\]| - .*| feat\..*/g,'').replace(/[^a-z0-9]/g,'');
+async function itunes(s){
+  const d=await jsonp('https://itunes.apple.com/search?country=de&media=music&entity=song&limit=25&term='+encodeURIComponent(s.a+' '+s.t));
+  const artist=norm(s.a.split(/,|&| feat/i)[0]);
+  const hits=d.results.filter(r=>r.previewUrl&&norm(r.artistName).includes(artist)&&norm(r.trackName).startsWith(norm(s.t))&&!/karaoke|tribute/i.test(r.collectionName));
+  if(!hits.length)return null;
+  const years=hits.map(r=>+String(r.releaseDate).slice(0,4)).filter(Boolean);if(s.y)years.push(s.y);
+  const key=norm(s.a)+'|'+norm(s.t);
+  return{a:s.a,t:s.t,key,y:fixes[key]||Math.min(...years),url:hits[0].previewUrl,img:hits[0].artworkUrl100};
+}
+// Ersatzquelle, falls die iTunes-Suche nicht antwortet (z. B. am iPhone)
+async function deezer(s){
+  const base='https://api.deezer.com/';
+  const d=await jsonp(base+'search?output=jsonp&limit=25&q='+encodeURIComponent(s.a+' '+s.t));
+  if(!d.data)throw new Error('Deezer');
+  const artist=norm(s.a.split(/,|&| feat/i)[0]);
+  const hits=d.data.filter(r=>r.preview&&norm(r.artist.name).includes(artist)&&norm(r.title).startsWith(norm(s.t))&&!/karaoke|tribute/i.test(r.album.title));
+  if(!hits.length)return null;
+  const info=await Promise.all(hits.slice(0,3).map(h=>jsonp(base+'track/'+h.id+'?output=jsonp').catch(()=>({}))));
+  const years=info.map(r=>+String(r.release_date).slice(0,4)).filter(Boolean);if(s.y)years.push(s.y);
+  if(!years.length)return null;
+  const key=norm(s.a)+'|'+norm(s.t);
+  return{a:s.a,t:s.t,key,y:fixes[key]||Math.min(...years),url:hits[0].preview,img:hits[0].album.cover_medium};
+}
+let useDeezer=false;
+async function lookup(s){
+  if(!useDeezer){
+    try{return await itunes(s)}catch(e){useDeezer=true}
+  }
+  return deezer(s);
+}
+async function next(){
+  while(G.deck.length){
+    const s=G.deck.pop();
+    try{const r=await lookup(s);if(r)return r}
+    catch(e){G.deck.push(s);throw e}
+  }
+  return null;
+}
+
+async function start(songs,n,goal){
+  G={deck:shuffle([...new Map(songs.map(x=>[(x.a+"|"+x.t).toLowerCase(),x])).values()]),goal,turn:0,teams:names.slice(0,n).map((name,i)=>({name,color:COLORS[i],score:0,cards:[]}))};
+  app.innerHTML='<p>Startkarten werden gezogen …</p>';
+  try{
+    for(const t of G.teams){const c=await next();if(!c)return home('Zu wenige Songs gefunden.');t.cards=[c]}
+  }catch(e){return home('Keine Verbindung zur Musiksuche. Bitte erneut versuchen.')}
+  round();
+}
+
+const POS=['Links','Mitte','Rechts'];
+// Zieht bis zu 3 spielbare Songs, ohne sie aus dem Stapel zu entfernen
+async function draw(){
+  shuffle(G.deck);const found=[];
+  for(let i=G.deck.length-1;i>=0&&found.length<3;i--){
+    const src=G.deck[i],r=await lookup(src);
+    if(r){r.src=src;found.push(r)}else G.deck.splice(i,1);
+  }
+  return found;
+}
+async function round(){
+  audio.pause();app.innerHTML='<p>Drei Songs werden gezogen …</p>';
+  try{G.picks=await draw()}
+  catch(e){app.innerHTML='<p>Die Musiksuche antwortet nicht. Kurz warten.</p><button class="button button-primary" id="r">Erneut versuchen</button>';$('#r').onclick=round;return}
+  if(!G.picks.length)return end();
+  choose();
+}
+function choose(){
+  const t=G.teams[G.turn];document.body.style.setProperty('--c',t.color);
+  app.innerHTML=`<section class="panel" style="text-align:center"><div class="active-team" style="justify-content:center"><span class="team-swatch" style="background:${t.color}"></span>${t.name}, wählt einen Song</div>
+  <div class="picks">${G.picks.map((p,i)=>`<button class="pickcard" data-i="${i}"><b>?</b>${POS[i]}</button>`).join('')}</div>
+  <div class="field-label">EURE ZEITLEISTE</div><div class="line">${t.cards.map(c=>`<div class="card"><b>${c.y}</b>${esc(c.t)}<br>${esc(c.a)}</div>`).join('')}</div>
+  <button class="text-button" id="quit">Spiel beenden</button></section>`;
+  app.querySelectorAll('.pickcard').forEach(b=>b.onclick=()=>{
+    G.pick=+b.dataset.i;G.song=G.picks[G.pick];
+    G.deck.splice(G.deck.indexOf(G.song.src),1);
+    audio.src=G.song.url;G.slot=null;G.done=false;game();
+  });
+  $('#quit').onclick=()=>{if(confirm('Spiel wirklich beenden?'))home()};
+}
+
+const fits=()=>{const c=G.teams[G.turn].cards,i=G.slot,y=G.song.y;return(i==0||c[i-1].y<=y)&&(i==c.length||y<=c[i].y)};
+
+function game(){
+  const t=G.teams[G.turn],s=G.song,ok=G.done&&fits();
+  document.body.style.setProperty('--c',t.color);
+  const slot=i=>G.done?'':`<button class="slot ${G.slot===i?'on':''}" data-i="${i}" aria-label="Position ${i+1}">+</button>`;
+  app.innerHTML=`<div class="game-layout"><section class="panel play-panel">
+  <div class="record-wrap"><div id="record" class="record ${audio.paused?'':'playing'}"><div class="record-center">J</div></div><div class="record-glow"></div></div>
+  <div class="player-controls"><button class="button button-primary play-button" id="play">${audio.paused?'▶ Song abspielen':'❚❚ Pause'}</button>${G.done?'':'<button class="button button-ghost" id="skip">Song geht nicht</button>'}</div>
+  <div class="line">${slot(0)}${t.cards.map((c,i)=>`<div class="card"><b>${c.y}</b>${esc(c.t)}<br>${esc(c.a)}</div>${slot(i+1)}`).join('')}</div>
+  ${G.done?`<div class="reveal-card"><img src="${esc(s.img)}" alt=""><strong>${esc(s.t)}</strong><span>${esc(s.a)}</span><span class="year-chip">${s.y}</span><strong>${ok?'Richtig, +1 Punkt':'Leider falsch'}</strong></div>
+  <div class="field-label">DAS WAR DIE AUSWAHL</div><div class="picks">${G.picks.map((p,i)=>`<div class="pickcard ${i==G.pick?'chosen':''}"><small>${POS[i]}${i==G.pick?' · gewählt':''}</small><b>${p.y}</b>${esc(p.t)}<br>${esc(p.a)}</div>`).join('')}</div>
+  <div class="row"><button class="button button-ghost" id="minus">Jahr −1</button><button class="button button-ghost" id="plus">Jahr +1</button><button class="button button-primary" id="next">Nächstes Lied</button></div>`
+  :`<button class="button button-primary full-width" id="lock" ${G.slot===null?'disabled':''}>Einloggen</button>`}</section>
+  <aside class="panel score-panel"><div class="field-label">PUNKTESTAND</div><div class="score-list">${G.teams.map((x,i)=>`<div class="score-row ${i==G.turn?'active':''}"><span class="score-dot" style="background:${x.color}"></span><span class="score-name">${x.name}</span><span class="score-points">${x.score}</span></div>`).join('')}</div>
+  <div class="turn-card"><div class="field-label">JETZT AN DER REIHE</div><div class="active-team"><span class="team-swatch" style="background:${t.color}"></span>${t.name}</div></div>
+  <button class="text-button" id="quit">Spiel beenden</button></aside></div>`;
+  app.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{G.slot=+b.dataset.i;game()});
+  $('#play').onclick=()=>audio.paused?audio.play().catch(()=>alert('Wiedergabe fehlgeschlagen.')):audio.pause();
+  $('#quit').onclick=()=>{if(confirm('Spiel wirklich beenden?'))home()};
+  if(!G.done){$('#skip').onclick=round;$('#lock').onclick=()=>{G.done=true;game()};return}
+  const fix=d=>{s.y+=d;fixes[s.key]=s.y;save('jg_fix',fixes);game()};
+  $('#minus').onclick=()=>fix(-1);$('#plus').onclick=()=>fix(1);
+  $('#next').onclick=()=>{
+    if(fits()){t.cards.splice(G.slot,0,s);t.score++}
+    if(t.score>=G.goal)return end();
+    G.turn=(G.turn+1)%G.teams.length;round();
+  };
+}
+
+function end(){
+  audio.pause();
+  const r=[...G.teams].sort((a,b)=>b.score-a.score),w=r.filter(x=>x.score==r[0].score);
+  document.body.style.setProperty('--c',r[0].color);
+  app.innerHTML=`<h1>${w.map(x=>x.name).join(' und ')}</h1><h2>${w.length>1?'teilen sich den Sieg':'gewinnt'}</h2>${r.map(x=>`<p style="color:${x.color}">${x.name}: ${x.score}</p>`).join('')}<button class="button button-primary" id="h">Neue Runde</button>`;
+  $('#h').onclick=()=>{names=shuffle([...NAMES]);home()};
+}
+$('#reset').onclick=()=>{if(!$('#quit')||confirm('Runde abbrechen?'))home()};
+home();
+</script></body></html>
